@@ -1,12 +1,16 @@
-# Détection de fraude bancaire en temps quasi réel
+# Projet Big Data : Détection de fraude bancaire en temps réel
 
-### Projet Big Data : ingestion, archivage, apprentissage automatique et visualisation
+**Projet académique réalisé dans le cadre du module Architecture Big Data**
+
+**Réalisé par :** Lhoussaine OUZZIKI et Hasna ELHASSANI  
+**Encadré par :** Essaid EL HAJI
 
 [![Apache Kafka](https://img.shields.io/badge/Apache%20Kafka-3.9.1-231F20?logo=apachekafka)](https://kafka.apache.org/)
 [![Apache Spark](https://img.shields.io/badge/Apache%20Spark-3.5.0-E25A1C?logo=apachespark&logoColor=white)](https://spark.apache.org/)
 [![Apache Hadoop](https://img.shields.io/badge/Apache%20Hadoop-3.3.6-66CCFF?logo=apachehadoop&logoColor=black)](https://hadoop.apache.org/)
 [![Apache HBase](https://img.shields.io/badge/Apache%20HBase-2.6.7-DC382D)](https://hbase.apache.org/)
 [![Apache Zeppelin](https://img.shields.io/badge/Apache%20Zeppelin-0.12.1-365F91)](https://zeppelin.apache.org/)
+
 
 ---
 
@@ -354,7 +358,6 @@ Les scripts d’initialisation et de test ont des périmètres et des limites sp
 - [Guide d’installation provisoire](documentation/guide_installation_provisoire.md)
 - [Configuration Kafka d’exemple](documentation/exemples/kafka.properties.example)
 
-> **Attention :** une installation complète de zéro sur une autre machine n’a pas été validée. Les guides distinguent les opérations testées de celles qui restent à vérifier. Adapter les chemins et ports ; ne pas reformater un stockage existant.
 
 ### 10.2 Dépendances
 
@@ -470,4 +473,3 @@ Ce projet démontre l’intégration d’un producteur Kafka, de Spark Structure
 Ces résultats illustrent le fonctionnement du prototype, sans prouver sa généralisation ni son aptitude à un usage bancaire réel. La reproduction sur une machine neuve, la montée en charge, la sécurité, la cohérence des écritures et la surveillance du modèle restent des travaux nécessaires pour dépasser le cadre pédagogique.
 
 ---
-
