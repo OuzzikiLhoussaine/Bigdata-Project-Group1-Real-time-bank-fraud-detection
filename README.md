@@ -8,8 +8,6 @@
 [![Apache HBase](https://img.shields.io/badge/Apache%20HBase-2.6.7-DC382D)](https://hbase.apache.org/)
 [![Apache Zeppelin](https://img.shields.io/badge/Apache%20Zeppelin-0.12.1-365F91)](https://zeppelin.apache.org/)
 
-> **Nature du projet.** Ce système est un prototype pédagogique de détection d’anomalies à partir d’un jeu de données historique rejoué. Il produit des alertes simulées : il ne traite pas de transactions bancaires réelles et ne bloque aucun paiement. Les performances présentées sont celles d’une expérience précise et ne constituent pas une garantie de généralisation.
-
 ---
 
 ## Sommaire
