@@ -80,9 +80,14 @@ Les copies des notes Zeppelin sont dans documentation/notebooks/. Elles
 ont été préparées sans résultats ni planification automatique. Leur import
 sur une nouvelle installation reste à tester.
 
-Le tableau de bord testé relit HBase chaque minute. Il examine les 1 000
-premières lignes par clé HBase : il ne garantit pas de montrer les alertes
-les plus récentes si cette limite est dépassée.
+La note originale testée avec un rafraîchissement chaque minute examine
+les 1 000 premières clés HBase et peut manquer des alertes récentes.
+
+La copie destinée au dépôt utilise désormais un scan complet avant le tri.
+Elle a été testée sur les données actuelles et avec plus de 1 000 clés
+simulées. Son temps d'exécution et sa consommation mémoire augmentent avec
+la taille de la table ; les écritures concurrentes peuvent aussi affecter
+la cohérence du résultat.
 
 Lors d'un test, une alerte a été confirmée dans HBase après 5 130 ms et
 observée dans le navigateur après 73 057 ms. Il s'agit d'une seule
