@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="550" viewBox="0 0 1100 550">
+  <defs>
+    <marker id="fleche" markerWidth="10" markerHeight="10"
+            refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="550" fill="#f8fafc"/>
+  <text x="550" y="45" text-anchor="middle"
+        font-family="sans-serif" font-size="25" font-weight="bold" fill="#0f172a">
+    Détection de fraude — architecture du projet
+  </text>
+
+  <g font-family="sans-serif" font-size="16" text-anchor="middle" fill="#0f172a">
+    <rect x="25" y="235" width="130" height="70" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="90" y="265">Dataset CSV</text>
+    <text x="90" y="287">historique</text>
+
+    <rect x="200" y="235" width="135" height="70" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="267" y="265">Producteur</text>
+    <text x="267" y="287">de rejeu</text>
+
+    <rect x="380" y="235" width="125" height="70" rx="10" fill="#e0e7ff" stroke="#4f46e5"/>
+    <text x="442" y="265">Kafka</text>
+    <text x="442" y="287">transactions</text>
+
+    <rect x="575" y="105" width="150" height="70" rx="10" fill="#cffafe" stroke="#0891b2"/>
+    <text x="650" y="135">Spark</text>
+    <text x="650" y="157">archivage</text>
+
+    <rect x="795" y="105" width="150" height="70" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="870" y="135">HDFS Parquet</text>
+    <text x="870" y="157">+ table Hive</text>
+
+    <rect x="575" y="325" width="150" height="70" rx="10" fill="#cffafe" stroke="#0891b2"/>
+    <text x="650" y="355">Spark</text>
+    <text x="650" y="377">scoring MLlib</text>
+
+    <rect x="795" y="325" width="125" height="70" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <text x="857" y="355">HBase</text>
+    <text x="857" y="377">alertes</text>
+
+    <rect x="955" y="325" width="125" height="70" rx="10" fill="#fce7f3" stroke="#db2777"/>
+    <text x="1017" y="355">Zeppelin</text>
+    <text x="1017" y="377">tableau de bord</text>
+
+    <rect x="795" y="215" width="150" height="65" rx="10" fill="#ede9fe" stroke="#7c3aed"/>
+    <text x="870" y="242">Entraînement</text>
+    <text x="870" y="263">hors ligne</text>
+  </g>
+
+  <g fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#fleche)">
+    <path d="M155 270 H200"/>
+    <path d="M335 270 H380"/>
+    <path d="M505 250 H535 V140 H575"/>
+    <path d="M725 140 H795"/>
+    <path d="M505 290 H535 V360 H575"/>
+    <path d="M725 360 H795"/>
+    <path d="M920 360 H955"/>
+    <path d="M870 175 V215"/>
+    <path d="M795 248 H750 V335 H725"/>
+  </g>
+
+  <text x="550" y="490" text-anchor="middle"
+        font-family="sans-serif" font-size="14" fill="#475569">
+    Rejeu historique et alertes simulées — aucun blocage de transaction réelle
+  </text>
+</svg>

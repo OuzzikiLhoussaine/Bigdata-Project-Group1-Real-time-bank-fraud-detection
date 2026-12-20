@@ -1,0 +1,75 @@
+{
+  "paragraphs": [
+    {
+      "text": "%python\nimport sys\nsys.path.insert(0, \"/home/hadoop/projet-fraude-ml/python_lib\")\n\nimport happybase\nimport pandas as pd\n\ncle = z.textbox(\n    \"Clé de l'alerte\",\n    \"a651db1e07334da592b349879c9b33bd#ligne-234575\"\n).strip()\n\nif not cle:\n    print(\"Saisis une clé d'alerte.\")\nelse:\n    connexion = happybase.Connection(\n        host=\"127.0.0.1\",\n        port=9090,\n        timeout=10000\n    )\n\n    try:\n        table = connexion.table(\"fraude_ml_alertes\")\n        resultat = table.row(cle.encode(\"utf-8\"))\n    finally:\n        connexion.close()\n\n    if not resultat:\n        print(\"Aucune alerte trouvée pour cette clé.\")\n    else:\n        champs = [\n            {\n                \"Champ\": colonne.decode(\"utf-8\"),\n                \"Valeur\": valeur.decode(\"utf-8\")\n            }\n            for colonne, valeur in sorted(resultat.items())\n        ]\n        print(\"Alerte trouvée :\", cle)\n        z.show(pd.DataFrame(champs))",
+      "user": "admin",
+      "dateUpdated": "2026-12-19 22:30:00.472",
+      "progress": 0,
+      "config": {
+        "colWidth": 12.0,
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true,
+        "editorSetting": {
+          "params": {},
+          "forms": {},
+          "language": "python",
+          "editOnDblClick": false,
+          "completionSupport": true
+        }
+      },
+      "settings": {
+        "params": {
+          "Clé de l'alerte": "test-cle-inexistante"
+        },
+        "forms": {
+          "Clé de l'alerte": {
+            "type": "TextBox",
+            "name": "Clé de l'alerte",
+            "displayName": "Clé de l'alerte",
+            "defaultValue": "a651db1e07334da592b349879c9b33bd#ligne-234575",
+            "hidden": false
+          }
+        }
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1797719298546_2012051281",
+      "id": "paragraph_1797719298546_2012051281",
+      "dateCreated": "2026-12-19 22:28:18.546",
+      "dateStarted": "2026-12-19 22:30:00.475",
+      "dateFinished": "2026-12-19 22:30:00.496",
+      "status": "READY"
+    },
+    {
+      "text": "%python\n",
+      "user": "admin",
+      "dateUpdated": "2026-12-19 22:28:40.023",
+      "progress": 0,
+      "config": {},
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1797719320017_1731188348",
+      "id": "paragraph_1797719320017_1731188348",
+      "dateCreated": "2026-12-19 22:28:40.017",
+      "status": "READY"
+    }
+  ],
+  "name": "Recherche alerte",
+  "id": "2NA96G8YS",
+  "defaultInterpreterGroup": "python",
+  "version": "0.12.1",
+  "noteParams": {},
+  "noteForms": {},
+  "angularObjects": {},
+  "config": {
+    "isZeppelinNotebookCronEnable": true
+  },
+  "info": {}
+}

@@ -1,0 +1,73 @@
+{
+  "paragraphs": [
+    {
+      "text": "%python\nimport sys\nsys.path.insert(0, \"/home/hadoop/projet-fraude-ml/python_lib\")\n\nimport happybase\nimport pandas as pd\n\nfrom datetime import datetime\nprint(\"Exécution à :\", datetime.now().strftime(\"%H:%M:%S\"))\n\nconnexion = happybase.Connection(\n    host=\"127.0.0.1\",\n    port=9090,\n    timeout=10000\n)\n\nalertes = []\n\ntry:\n    table = connexion.table(\"fraude_ml_alertes\")\n\n    for cle, colonnes in table.scan(limit=1000):\n        def lire(nom):\n            return colonnes.get(\n                (\"info:\" + nom).encode(\"utf-8\"), b\"\"\n            ).decode(\"utf-8\")\n\n        if lire(\"type\") != \"alerte_modele\":\n            continue\n        if lire(\"etat\") != \"CONFIRMEE\":\n            continue\n\n        alertes.append({\n            \"Transaction\": lire(\"transaction_id\"),\n            \"Rejeu\": lire(\"rejeu_id\"),\n            \"Score fraude\": float(lire(\"prob_fraude\")),\n            \"Seuil\": float(lire(\"seuil\")),\n            \"Statut\": lire(\"statut\"),\n            \"Latence HBase (ms)\": int(lire(\"latence_hbase_ms\")),\n            \"Confirmation (ms)\": int(lire(\"confirmation_hbase_ms\")),\n        })\nfinally:\n    connexion.close()\n\ncolonnes_affichage = [\n    \"Transaction\", \"Rejeu\", \"Score fraude\", \"Seuil\",\n    \"Statut\", \"Latence HBase (ms)\", \"Confirmation (ms)\"\n]\n\ndf_alertes = pd.DataFrame(alertes, columns=colonnes_affichage)\n\nif df_alertes.empty:\n    print(\"Aucune alerte confirmée trouvée.\")\nelse:\n    df_alertes = df_alertes.sort_values(\n        \"Confirmation (ms)\", ascending=False\n    )\n    print(\"Alertes confirmées dans les lignes examinées :\", len(df_alertes))\n    z.show(df_alertes)",
+      "user": "admin",
+      "dateUpdated": "2026-12-19 21:55:53.708",
+      "progress": 0,
+      "config": {
+        "colWidth": 12.0,
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true,
+        "editorSetting": {
+          "params": {},
+          "forms": {},
+          "language": "python",
+          "editOnDblClick": false,
+          "completionSupport": true
+        }
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1797715242924_680003390",
+      "id": "paragraph_1797715242924_680003390",
+      "dateCreated": "2026-12-19 21:20:42.924",
+      "dateStarted": "2026-12-19 22:36:00.002",
+      "dateFinished": "2026-12-19 22:36:03.182",
+      "status": "READY"
+    },
+    {
+      "text": "%python\n",
+      "user": "admin",
+      "dateUpdated": "2026-12-19 21:20:51.515",
+      "progress": 0,
+      "config": {},
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1797715251515_1918925307",
+      "id": "paragraph_1797715251515_1918925307",
+      "dateCreated": "2026-12-19 21:20:51.515",
+      "dateStarted": "2026-12-19 22:36:03.208",
+      "dateFinished": "2026-12-19 22:36:03.212",
+      "status": "READY"
+    }
+  ],
+  "name": "Tableau de bord fraude",
+  "id": "2NBMATRTS",
+  "defaultInterpreterGroup": "python",
+  "version": "0.12.1",
+  "noteParams": {},
+  "noteForms": {},
+  "angularObjects": {},
+  "config": {
+    "isZeppelinNotebookCronEnable": true,
+    "looknfeel": "default",
+    "personalizedMode": "false"
+  },
+  "info": {
+    "inIsolatedMode": true,
+    "isRunning": true,
+    "startTime": "2026-12-19_22-36-00"
+  }
+}
