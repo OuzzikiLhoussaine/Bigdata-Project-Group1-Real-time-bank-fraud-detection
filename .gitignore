@@ -1,0 +1,26 @@
+# Tout ignorer par défaut
+/*
+
+# Fichiers de projet autorisés
+!/.gitignore
+!/README.md
+!/requirements.txt
+
+# Scripts Python
+!/code/
+/code/*
+!/code/*.py
+
+# Documentation sélectionnée
+!/documentation/
+/documentation/*
+!/documentation/notebooks/
+/documentation/notebooks/*
+!/documentation/notebooks/*.zpln
+
+# Scripts de lancement
+!/scripts/
+/scripts/*
+!/scripts/*.sh
+
+!/documentation/architecture.svg

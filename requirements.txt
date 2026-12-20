@@ -1,0 +1,4 @@
+pyspark==3.5.0
+kafka-python==3.0.13
+happybase==1.2.0
+pandas==2.2.3
